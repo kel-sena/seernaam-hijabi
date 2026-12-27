@@ -1,1 +1,2 @@
-# ini readme
+# seernaam-hijabi
+Website Seernaam Hijabi, tugas kelompok
