@@ -20,6 +20,15 @@ $route['pesanan']                 = 'pesanan_controller/index';
 $route['pesanan/(:any)']          = 'pesanan_controller/detail/$1';
 $route['bayar/(:any)']            = 'pesanan_controller/bayar/$1';
 
+$route['keranjang']               = 'keranjang_controller/index';
+$route['keranjang/tambah/(:any)'] = 'keranjang_controller/tambah/$1';
+$route['keranjang/ubah/(:any)']   = 'keranjang_controller/ubah/$1';
+$route['keranjang/hapus/(:any)']  = 'keranjang_controller/hapus/$1';
+$route['checkout']                = 'pesanan_controller/checkout';
+$route['pesanan']                 = 'pesanan_controller/index';
+$route['pesanan/(:any)']          = 'pesanan_controller/detail/$1';
+$route['bayar/(:any)']            = 'pesanan_controller/bayar/$1';
+
 // admin
 $route['admin']        = 'administrator/Admin_dashboard_controller/index';
 $route['admin/login']  = 'administrator/Admin_auth_controller/index';

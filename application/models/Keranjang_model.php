@@ -1,56 +1,57 @@
 <?php
-defined('BASEPATH') or exit('No direct script access allowed');
+defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Keranjang_model extends CI_Model
 {
-
-    private $_table = "keranjang";
-
-    public function get_all()
+    // ambil keranjang pelanggan, buat jika belum ada
+    public function get_keranjang($pelanggan_id)
     {
-        $query = $this->db->get($this->_table);
-        return $query->result_array();
+        $where = array('pelanggan_id' => $pelanggan_id);
+        $k = $this->db->get_where('keranjang', $where)->row_array();
+        if (!$k) {
+            $this->db->insert('keranjang', $where);
+            $k = $this->db->get_where('keranjang', $where)->row_array();
+        }
+        return $k;
     }
 
-    public function tambah($data)
+    public function get_item($keranjang_id)
     {
-        $this->db->insert($this->_table, $data);
-        // untuk check apakah berhasil atau tidak input data
-        return ($this->db->affected_rows() != 1) ? false : true;
+        $this->db->select('keranjang_produk.*, produk.nama, produk.harga, produk.stok');
+        $this->db->join('produk', 'produk.id_produk = keranjang_produk.produk_id');
+        return $this->db->get_where('keranjang_produk', array('keranjang_id' => $keranjang_id))->result_array();
     }
 
-    public function getKeranjangByIdAndPelanggan($id_keranjang, $pelanggan_id)
+    public function get_baris($keranjang_id, $produk_id)
     {
-        $this->db->where('id_keranjang', $id_keranjang);
-        $this->db->where('pelanggan_id', $pelanggan_id);
-        $query = $this->db->get($this->_table);
-        return $query->row_array();
+        return $this->db->get_where('keranjang_produk',
+            array('keranjang_id' => $keranjang_id, 'produk_id' => $produk_id))->row_array();
     }
 
-    public function get_by_id($id)
+    public function simpan($keranjang_id, $produk_id, $jumlah)
     {
-        $this->db->where('id_keranjang', $id);
-        $query = $this->db->get($this->_table);
-        return $query->row_array();
+        if ($this->get_baris($keranjang_id, $produk_id)) {
+            $this->db->update('keranjang_produk', array('jumlah' => $jumlah),
+                array('keranjang_id' => $keranjang_id, 'produk_id' => $produk_id));
+        } else {
+            $this->db->insert('keranjang_produk', array(
+                'keranjang_id' => $keranjang_id, 'produk_id' => $produk_id, 'jumlah' => $jumlah));
+        }
+        $this->_hitung_total($keranjang_id);
     }
 
-    public function get_by_pelanggan($pelanggan_id)
+    public function hapus($keranjang_id, $produk_id)
     {
-        $this->db->where('pelanggan_id', $pelanggan_id);
-        $query = $this->db->get($this->_table);
-        return $query->result_array();
+        $this->db->delete('keranjang_produk', array('keranjang_id' => $keranjang_id, 'produk_id' => $produk_id));
+        $this->_hitung_total($keranjang_id);
     }
 
-    public function ubah($data, $id)
+    private function _hitung_total($keranjang_id)
     {
-        $this->db->where('id_keranjang', $id);
-        $this->db->update($this->_table, $data);
-        return ($this->db->affected_rows() != 1) ? false : true;
-    }
-
-    public function hapus($id)
-    {
-        $this->db->delete($this->_table, array('id_keranjang' => $id));
-        return ($this->db->affected_rows() != 1) ? false : true;
+        $total = 0;
+        foreach ($this->get_item($keranjang_id) as $i) {
+            $total += $i['harga'] * $i['jumlah'];
+        }
+        $this->db->update('keranjang', array('total' => $total), array('id_keranjang' => $keranjang_id));
     }
 }

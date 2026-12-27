@@ -1,104 +1,24 @@
-<style>
-.product-img {
-    width: 60px;
-    height: auto;
-}
-
-.qty-control {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.qty-btn {
-    width: 30px;
-    height: 30px;
-    text-align: center;
-    padding: 0;
-}
-</style>
-
-<div class="container mb-3 mt-4">
-    <h2 class="mb-4">Keranjang Belanja</h2>
-    <?php if ($this->session->flashdata('message')): ?>
-    <?= $this->session->flashdata('message'); ?>
-    <?php endif; ?>
-
-    <div class="table-responsive">
-        <table class="table align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th scope="col">Produk</th>
-                    <th scope="col">Harga</th>
-                    <th scope="col">Jumlah</th>
-                    <th scope="col">Total</th>
-                    <th scope="col">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Produk 1 -->
-                <?php foreach ($produk as $item): ?>
-                <tr>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <img src="<?= base_url('/uploads/produk/') . $item['gambar'][0]['nama_gambar'] ?>"
-                                alt="Produk A" class="me-3 product-img">
-                            <div>
-                                <strong><?= $item['nama'] ?></strong><br>
-                            </div>
-                        </div>
-                    </td>
-                    <td>Rp <?= number_format($item['harga']) ?></td>
-                    <td>
-                        <div class="d-flex align-items-center gap-1">
-                            <!-- Tombol MINUS -->
-                            <form action="<?= base_url('keranjang/ubah') ?>" method="post" class="d-inline">
-                                <input type="hidden" name="id_keranjang_produk" value="<?= $item['id_keranjang_produk'] ?>">
-                                <input type="hidden" name="id_produk" value="<?= $item['id_produk'] ?>">
-                                <input type="hidden" name="jumlah" value="<?= $item['jumlah'] - 1 ?>">
-                                <button type="submit" class="btn btn-outline-secondary btn-sm qty-btn"
-                                    <?= ($item['jumlah'] <= 1 ? 'disabled' : '') ?>>-</button>
-                            </form>
-
-                            <!-- Tampilkan jumlah sekarang -->
-                            <span><?= $item['jumlah'] ?></span>
-
-                            <!-- Tombol PLUS -->
-                            <form action="<?= base_url('keranjang/ubah') ?>" method="post" class="d-inline">
-                                <input type="hidden" name="id_keranjang_produk" value="<?= $item['id_keranjang_produk'] ?>">
-                                <input type="hidden" name="id_produk" value="<?= $item['id_produk'] ?>">
-                                <input type="hidden" name="jumlah" value="<?= $item['jumlah'] + 1 ?>">
-                                <button type="submit" class="btn btn-outline-secondary btn-sm qty-btn"
-                                    <?= ($item['jumlah'] >= $item['stok'] ? 'disabled' : '') ?>>+</button>
-                            </form>
-                        </div>
-                    </td>
-                    <td>Rp <?= number_format($item['harga'] * $item['jumlah']) ?></td>
-                    <td>
-                        <form action="<?= base_url('keranjang/hapus') ?>" method="post" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus produk ini dari keranjang?');">
-                            <input type="hidden" name="id_keranjang_produk" value="<?= $item['id_keranjang_produk'] ?>">
-                            <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-
-
-
-                <!-- Total Keseluruhan -->
-                <tr class="table-light ">
-                    <td colspan="3" class="text-end "><strong>Total Keseluruhan:</strong></td>
-                    <td><strong>Rp <?= number_format($total) ?></strong></td>
-                    <td>
-                        <form action="<?= base_url('pesanan/tambah') ?>" method="post" onsubmit="return confirm('Yakin ingin checkout?');">
-                            <input type="hidden" name="keranjang_id" value="<?= $keranjang_id ?>">
-                            <button type="submit" class="btn btn-success btn-sm">Checkout</button>
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+<h1 class="h3">Keranjang</h1>
+<?php if (!$items): ?>
+  <p>Keranjang masih kosong. <a href="<?= site_url() ?>">Belanja dulu</a></p>
+<?php else: $total = 0; ?>
+  <div class="table-responsive"><table class="table align-middle">
+    <tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr>
+    <?php foreach ($items as $i): $sub = $i['harga'] * $i['jumlah']; $total += $sub; ?>
+      <tr>
+        <td><?= html_escape($i['nama']) ?></td>
+        <td>Rp <?= number_format($i['harga'], 0, ',', '.') ?></td>
+        <td>
+          <?= form_open('keranjang/ubah/'.$i['produk_id'], array('class' => 'd-flex gap-1')) ?>
+            <input type="number" name="jumlah" min="1" max="<?= (int) $i['stok'] ?>" value="<?= (int) $i['jumlah'] ?>" class="form-control" style="width:80px">
+            <button class="btn btn-outline-secondary btn-sm">Ubah</button>
+          <?= form_close() ?>
+        </td>
+        <td>Rp <?= number_format($sub, 0, ',', '.') ?></td>
+        <td><?= form_open('keranjang/hapus/'.$i['produk_id']) ?><button class="btn btn-danger btn-sm">Hapus</button><?= form_close() ?></td>
+      </tr>
+    <?php endforeach; ?>
+  </table></div>
+  <p class="harga h4">Total: Rp <?= number_format($total, 0, ',', '.') ?></p>
+  <?= form_open('checkout') ?><button class="btn btn-toko">Checkout</button><?= form_close() ?>
+<?php endif; ?>

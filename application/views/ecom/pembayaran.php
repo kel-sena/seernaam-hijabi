@@ -1,70 +1,17 @@
-<div class="container mt-4 mb-5">
-
-    <h2 class="mb-4">Pembayaran Pesanan</h2>
-
-    <?php if ($this->session->flashdata('message')): ?>
-        <?= $this->session->flashdata('message'); ?>
-    <?php endif; ?>
-
-    <?php if (!empty($error_upload)): ?>
-        <?= $error_upload; ?>
-    <?php endif; ?>
-
-    <div class="card">
-        <div class="card-header">
-            <strong>
-                Pesanan #<?= html_escape($pesanan['id_pesanan']) ?>
-            </strong>
-        </div>
-
-        <div class="card-body">
-
-            <p>
-                <strong>Total Tagihan:</strong>
-                <span class="text-primary">
-                    Rp <?= number_format($total, 0, ',', '.') ?>
-                </span>
-            </p>
-
-            <?php if($pembayaran): ?>
-                <p>
-                    <strong>Status:</strong>
-                    <?php if ($pembayaran['status'] === 'Bayar'): ?>
-                        <span class="badge bg-success">Sudah Dibayar</span>
-                    <?php else: ?>
-                        <span class="badge bg-warning text-dark">
-                            Menunggu Pembayaran
-                        </span>
-                    <?php endif; ?>
-                </p>
-
-                <?php if (!empty($pembayaran['bukti_bayar'])): ?>
-                    <p>
-                        Bukti pembayaran sudah diunggah.
-                    </p>
-                <?php endif; ?>
-            <?php endif; ?>
-
-            <?php if (!$pembayaran || $pembayaran['status'] !== 'Bayar'): ?>
-
-                <hr>
-                <form action="<?= base_url('pembayaran/' . $pesanan['id_pesanan']) ?>" method="post" enctype="multipart/form-data" class="d-inline">
-
-                    <div class="mb-3">
-                        <label for="bukti_bayar" class="form-label">Bukti Pembayaran</label>
-                        <input type="file" name="bukti_bayar" id="bukti_bayar" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
-                    </div>
-
-                    <button type="submit" class="btn btn-success">Unggah Bukti Pembayaran</button>
-                    <a href="<?= base_url('pesanan_tugas') ?>" class="btn btn-secondary">Kembali</a>
-                </form>
-
-            <?php else: ?>
-                <div class="alert alert-success mb-0">
-                    Pembayaran pesanan ini sudah dikonfirmasi.
-                </div>
-            <?php endif; ?>
-
-        </div>
-    </div>
-</div>
+<h1 class="h3">Pesanan #<?= $o['id_pesanan'] ?></h1>
+<ul class="list-group mb-3">
+  <?php foreach ($items as $i): ?>
+    <li class="list-group-item"><?= html_escape($i['nama']) ?> x <?= (int) $i['jumlah'] ?>
+      = Rp <?= number_format($i['harga'] * $i['jumlah'], 0, ',', '.') ?></li>
+  <?php endforeach; ?>
+</ul>
+<p class="harga h4">Total: Rp <?= number_format($o['total_pesanan'], 0, ',', '.') ?></p>
+<?php if ($o['status'] === 'Bayar'): ?>
+  <div class="alert alert-success">Sudah dibayar.</div>
+<?php else: ?>
+  <?= form_open_multipart('bayar/'.$o['id_pesanan']) ?>
+    <label class="form-label">Bukti bayar (jpg, jpeg, png, pdf, maks. 2 MB)</label>
+    <input type="file" name="bukti" class="form-control mb-2" required>
+    <button class="btn btn-toko">Upload</button>
+  <?= form_close() ?>
+<?php endif; ?>

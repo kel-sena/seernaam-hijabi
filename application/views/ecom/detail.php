@@ -12,6 +12,10 @@
     <p class="harga h4">Rp <?= number_format($p['harga'], 0, ',', '.') ?></p>
     <p><?= html_escape($p['deskripsi']) ?></p>
     <p>Stok: <?= (int) $p['stok'] ?></p>
-    <!-- Amel: tombol tambah ke keranjang di sini -->
+  
+     <?= form_open('keranjang/tambah/'.$p['id_produk'], array('class' => 'd-flex gap-2')) ?>
+  <input type="number" name="jumlah" value="1" min="1" max="<?= (int) $p['stok'] ?>" class="form-control" style="width:90px">
+  <button class="btn btn-toko" <?= $p['stok'] < 1 ? 'disabled' : '' ?>>Tambah ke Keranjang</button>
+<?= form_close() ?>
   </div>
 </div>
