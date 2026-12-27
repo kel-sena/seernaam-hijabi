@@ -1,0 +1,17 @@
+<div class="row g-4">
+  <div class="col-md-5">
+    <?php if ($p['gambar']): ?>
+      <img class="img-fluid rounded" src="<?= base_url('uploads/'.rawurlencode($p['gambar'])) ?>" alt="<?= html_escape($p['nama']) ?>">
+    <?php else: ?>
+      <div class="foto rounded"></div>
+    <?php endif; ?>
+  </div>
+  <div class="col-md-7">
+    <span class="badge text-bg-secondary"><?= html_escape($p['nama_kategori']) ?></span>
+    <h1 class="h3 mt-2"><?= html_escape($p['nama']) ?></h1>
+    <p class="harga h4">Rp <?= number_format($p['harga'], 0, ',', '.') ?></p>
+    <p><?= html_escape($p['deskripsi']) ?></p>
+    <p>Stok: <?= (int) $p['stok'] ?></p>
+    <!-- Amel: tombol tambah ke keranjang di sini -->
+  </div>
+</div>
