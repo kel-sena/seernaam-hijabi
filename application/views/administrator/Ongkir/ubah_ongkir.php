@@ -31,19 +31,19 @@
                                 <form method="post">
                                     <div class="mb-3">
                                         <label for="nama_ekspedisi" class="form-label">Nama Ekspedisi</label>
-                                        <input type="text" class="form-control" name="nama_ekspedisi" id="nama_ekspedisi" value="<?= $ongkir['nama_ekspedisi074'] ?>" aria-describedby="Nama Ekspedisi">
+                                        <input type="text" class="form-control" name="nama_ekspedisi" id="nama_ekspedisi" value="<?= $ongkir['nama_ekspedisi'] ?>" aria-describedby="Nama Ekspedisi">
                                     </div>
                                     <div class="mb-3">
                                         <label for="jenis_layanan" class="form-label">Jenis Layanan</label>
-                                        <input type="text" class="form-control" name="jenis_layanan" id="jenis_layanan" value="<?= $ongkir['jenis_layanan074'] ?>" aria-describedby="Jenis Layanan">
+                                        <input type="text" class="form-control" name="jenis_layanan" id="jenis_layanan" value="<?= $ongkir['jenis_layanan'] ?>" aria-describedby="Jenis Layanan">
                                     </div>
                                     <div class="mb-3">
                                         <label for="tarif_per_kg" class="form-label">Tarif per Kg</label>
-                                        <input type="text" class="form-control" name="tarif_per_kg" id="tarif_per_kg" value="<?= $ongkir['tarif_per_kg074'] ?>" aria-describedby="Tarif per Kg">
+                                        <input type="text" class="form-control" name="tarif_per_kg" id="tarif_per_kg" value="<?= $ongkir['tarif_per_kg'] ?>" aria-describedby="Tarif per Kg">
                                     </div>
                                     <div class="mb-3">
                                         <label for="status" class="form-label">Status</label>
-                                        <input type="text" class="form-control" name="status" id="status" value="<?= $ongkir['status074'] ?>" aria-describedby="Status">
+                                        <input type="text" class="form-control" name="status" id="status" value="<?= $ongkir['status'] ?>" aria-describedby="Status">
                                     </div>
                                     <button type="submit" class="btn btn-primary">Ubah</button>
                                     <a href="<?= base_url('administrator/ongkir') ?>" class="btn btn-danger">Kembali</a>

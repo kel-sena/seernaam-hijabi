@@ -40,10 +40,10 @@ class Ongkir_controller extends CI_Controller {
     private function _simpan_ongkir()
 	{
 		$data = [
-			'nama_ekspedisi074' => ucwords($this->input->post('nama_ekspedisi')),
-			'jenis_layanan074' => ucwords($this->input->post('jenis_layanan')),
-			'tarif_per_kg074' => ucwords($this->input->post('tarif_per_kg')),
-			'status074' => ucwords($this->input->post('status'))
+			'nama_ekspedisi' => ucwords($this->input->post('nama_ekspedisi')),
+			'jenis_layanan' => ucwords($this->input->post('jenis_layanan')),
+			'tarif_per_kg' => ucwords($this->input->post('tarif_per_kg')),
+			'status' => ucwords($this->input->post('status'))
 		];
 		$simpan = $this->Ongkir_model->tambah($data);
 		if ($simpan) {
@@ -160,10 +160,10 @@ class Ongkir_controller extends CI_Controller {
     private function __ubah_ongkir($id)
     {
         $data = [
-            'nama_ekspedisi074' => ucwords($this->input->post('nama_ekspedisi')),
-            'jenis_layanan074' => ucwords($this->input->post('jenis_layanan')),
-            'tarif_per_kg074' => $this->input->post('tarif_per_kg'),
-            'status074' => ucwords($this->input->post('status'))
+            'nama_ekspedisi' => ucwords($this->input->post('nama_ekspedisi')),
+            'jenis_layanan' => ucwords($this->input->post('jenis_layanan')),
+            'tarif_per_kg' => $this->input->post('tarif_per_kg'),
+            'status' => ucwords($this->input->post('status'))
         ];
         $ubah = $this->Ongkir_model->ubah($data, $id);
         if ($ubah) {

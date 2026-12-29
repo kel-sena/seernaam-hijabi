@@ -44,7 +44,7 @@ $route['administrator/produk/ubah/(:any)']    = 'administrator/Produk_controller
 $route['administrator/produk/hapus/(:any)']   = 'administrator/Produk_controller/hapus/$1';
 
 // Ongkir
-$route['administrator/ongkir']              = 'administrator/Ongkir2422500074_controller/index';
-$route['administrator/ongkir/tambah']       = 'administrator/Ongkir2422500074_controller/tambah_ongkir';
-$route['administrator/ongkir/ubah/(:num)']  = 'administrator/Ongkir2422500074_controller/ubah_ongkir/$1';
-$route['administrator/ongkir/hapus/(:num)'] = 'administrator/Ongkir2422500074_controller/hapus_ongkir/$1';
+$route['administrator/ongkir']              = 'administrator/Ongkir_controller/index';
+$route['administrator/ongkir/tambah']       = 'administrator/Ongkir_controller/tambah_ongkir';
+$route['administrator/ongkir/ubah/(:num)']  = 'administrator/Ongkir_controller/ubah_ongkir/$1';
+$route['administrator/ongkir/hapus/(:num)'] = 'administrator/Ongkir_controller/hapus_ongkir/$1';
