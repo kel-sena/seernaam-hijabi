@@ -35,4 +35,24 @@ class Produk_model extends CI_Model
         $this->db->where('produk.id_produk', $id);
         return $this->db->get()->row_array();
     }
+      public function tambah($data)
+    {
+        $this->db->insert($this->_table, $data);
+        return $this->db->insert_id();
+    }
+
+    public function ubah($id, $data)
+    {
+        return $this->db->update($this->_table, $data, array('id_produk' => $id));
+    }
+
+    public function hapus($id)
+    {
+        return $this->db->delete($this->_table, array('id_produk' => $id));
+    }
+
+    public function dipesan($id)
+    {
+        return $this->db->where('produk_id', $id)->count_all_results('pesanan_produk') > 0;
+    }  
 }
