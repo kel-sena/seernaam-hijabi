@@ -1,36 +1,11 @@
-<div class="content-wrapper">
-  <div class="content-header">
-    <div class="container-fluid">
-      <h1 class="m-0">Input Pengiriman Pesanan #<?= htmlspecialchars($pesanan['id_pesanan']) ?></h1>
-      <ol class="breadcrumb float-sm-right">
-        <li class="breadcrumb-item"><a href="<?= base_url('admin/pesanan') ?>">Pesanan</a></li>
-        <li class="breadcrumb-item active">Input Pengiriman</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="container-fluid">
-      <div class="card">
-        <div class="card-body">
-          <form method="post">
-            <div class="mb-3">
-              <label for="tanggal_kirim" class="form-label">Tanggal Kirim</label>
-              <input type="date" class="form-control" name="tanggal_kirim" id="tanggal_kirim" value="<?= htmlspecialchars($pengiriman['tanggal_kirim'] ?? date('Y-m-d')) ?>">
-            </div>
-            <div class="mb-3">
-              <label for="ekspedisi" class="form-label">Ekspedisi</label>
-              <input type="text" class="form-control" name="ekspedisi" id="ekspedisi" value="<?= htmlspecialchars($pengiriman['ekspedisi'] ?? '') ?>">
-            </div>
-            <div class="mb-3">
-              <label for="no_resi" class="form-label">No Resi</label>
-              <input type="text" class="form-control" name="no_resi" id="no_resi" value="<?= htmlspecialchars($pengiriman['no_resi'] ?? '') ?>">
-            </div>
-            <button type="submit" class="btn btn-primary">Simpan</button>
-            <a href="<?= base_url('admin/pesanan') ?>" class="btn btn-danger">Kembali</a>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<h3>Pengiriman Pesanan #<?= $o['id_pesanan'] ?></h3>
+<?= validation_errors('<div class="alert alert-danger">', '</div>') ?>
+<?= form_open('administrator/kirim/'.$o['id_pesanan']) ?>
+  <label>Tanggal kirim</label>
+  <input type="date" name="tanggal_kirim" class="form-control mb-2" value="<?= set_value('tanggal_kirim', $o['tanggal_kirim'] ?? date('Y-m-d')) ?>">
+  <label>Ekspedisi</label>
+  <input name="ekspedisi" class="form-control mb-2" value="<?= set_value('ekspedisi', $o['ekspedisi'] ?? '') ?>">
+  <label>No. resi</label>
+  <input name="no_resi" class="form-control mb-3" value="<?= set_value('no_resi', $o['no_resi'] ?? '') ?>">
+  <button class="btn btn-primary">Simpan</button>
+<?= form_close() ?>

@@ -1,45 +1,15 @@
-<div class="content-wrapper">
-  <div class="content-header">
-    <div class="container-fluid">
-      <h1 class="m-0">Surat Jalan Pesanan #<?= htmlspecialchars($pesanan['id_pesanan']) ?></h1>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="container-fluid">
-      <div class="card">
-        <div class="card-body">
-          <p><strong>Tanggal Pesanan:</strong> <?= htmlspecialchars($pesanan['tanggal_pesanan'] ?? '-') ?></p>
-          <p><strong>Pelanggan:</strong> <?= htmlspecialchars($pesanan['nama_pelanggan'] ?? '-') ?></p>
-          <p><strong>Alamat:</strong> <?= htmlspecialchars(($pesanan['alamat'] ?? '-') . ', ' . ($pesanan['kota'] ?? '')) ?></p>
-          <p><strong>Tanggal Kirim:</strong> <?= htmlspecialchars($pengiriman['tanggal_kirim'] ?? '-') ?></p>
-          <p><strong>Ekspedisi:</strong> <?= htmlspecialchars($pengiriman['ekspedisi'] ?? '-') ?></p>
-          <p><strong>No Resi:</strong> <?= htmlspecialchars($pengiriman['no_resi'] ?? '-') ?></p>
-
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Produk</th>
-                <th>Jumlah</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php $no = 1;
-              foreach ($items as $item) : ?>
-                <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= htmlspecialchars($item['nama_produk'] ?? '-') ?></td>
-                  <td><?= (int) ($item['jumlah'] ?? 0) ?></td>
-                </tr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
-
-          <a href="<?= base_url('admin/pesanan') ?>" class="btn btn-secondary">Kembali</a>
-          <button onclick="window.print()" class="btn btn-success">Cetak</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Jalan</title></head>
+<body>
+  <h2>Seernaam Hijabi</h2>
+  <h3>Surat Jalan #<?= $o['id_pesanan'] ?></h3>
+  <p><?= html_escape($o['nama_pelanggan'].' - '.$o['telp_pelanggan']) ?><br>
+     <?= html_escape($o['alamat'].', '.$o['kota'].' '.$o['kode_pos']) ?></p>
+  <p><?= html_escape($o['ekspedisi'].' | Resi: '.$o['no_resi'].' | '.$o['tanggal_kirim']) ?></p>
+  <ul>
+    <?php foreach ($items as $i): ?>
+      <li><?= html_escape($i['nama']) ?> x <?= (int) $i['jumlah'] ?></li>
+    <?php endforeach; ?>
+  </ul>
+  <button onclick="window.print()">Cetak</button>
+</body></html>

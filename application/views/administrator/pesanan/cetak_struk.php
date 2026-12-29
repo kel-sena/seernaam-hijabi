@@ -1,55 +1,16 @@
-<div class="content-wrapper">
-  <div class="content-header">
-    <div class="container-fluid">
-      <h1 class="m-0">Struk Pesanan #<?= htmlspecialchars($pesanan['id_pesanan']) ?></h1>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="container-fluid">
-      <div class="card">
-        <div class="card-body">
-          <p><strong>Tanggal:</strong> <?= htmlspecialchars($pesanan['tanggal_pesanan'] ?? '-') ?></p>
-          <p><strong>Pelanggan:</strong> <?= htmlspecialchars($pesanan['nama_pelanggan'] ?? '-') ?></p>
-          <p><strong>Alamat:</strong> <?= htmlspecialchars(($pesanan['alamat'] ?? '-') . ', ' . ($pesanan['kota'] ?? '')) ?></p>
-          <p><strong>Status:</strong> <?= htmlspecialchars($pembayaran['status'] ?? 'Menunggu Pembayaran') ?></p>
-
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Produk</th>
-                <th>Harga</th>
-                <th>Jumlah</th>
-                <th>Subtotal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php $no = 1; $hitung = 0;
-              foreach ($items as $item) :
-                $sub = ((int) ($item['harga'] ?? 0)) * ((int) ($item['jumlah'] ?? 0));
-                $hitung += $sub; ?>
-                <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= htmlspecialchars($item['nama_produk'] ?? '-') ?></td>
-                  <td>Rp. <?= number_format($item['harga'] ?? 0) ?></td>
-                  <td><?= (int) ($item['jumlah'] ?? 0) ?></td>
-                  <td>Rp. <?= number_format($sub) ?></td>
-                </tr>
-              <?php endforeach; ?>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="4" class="text-right"><strong>Total</strong></td>
-                <td><strong>Rp. <?= number_format($pesanan['total_pesanan'] ?? $hitung) ?></strong></td>
-              </tr>
-            </tfoot>
-          </table>
-
-          <a href="<?= base_url('admin/pesanan') ?>" class="btn btn-secondary">Kembali</a>
-          <button onclick="window.print()" class="btn btn-success">Cetak</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Struk</title></head>
+<body>
+  <h2>Seernaam Hijabi</h2>
+  <h3>Struk #<?= $o['id_pesanan'] ?></h3>
+  <p><?= html_escape($o['nama_pelanggan']) ?> | <?= $o['tanggal_pesanan'] ?></p>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr><th>Produk</th><th>Jumlah</th><th>Subtotal</th></tr>
+    <?php foreach ($items as $i): ?>
+      <tr><td><?= html_escape($i['nama']) ?></td><td><?= (int) $i['jumlah'] ?></td>
+      <td>Rp <?= number_format($i['harga'] * $i['jumlah'], 0, ',', '.') ?></td></tr>
+    <?php endforeach; ?>
+  </table>
+  <h3>Total: Rp <?= number_format($o['total_pesanan'], 0, ',', '.') ?></h3>
+  <button onclick="window.print()">Cetak</button>
+</body></html>
