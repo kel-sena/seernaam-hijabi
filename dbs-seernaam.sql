@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 27, 2026 at 02:17 PM
+-- Generation Time: Dec 29, 2026 at 10:07 AM
 -- Server version: 8.0.30
 -- PHP Version: 7.4.33
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `dbs_seernaam`
+-- Database: `dbs-seernaam`
 --
 
 -- --------------------------------------------------------
@@ -90,22 +90,22 @@ CREATE TABLE `keranjang_produk` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ongkir2422500074`
+-- Table structure for table `ongkir`
 --
 
-CREATE TABLE `ongkir2422500074` (
-  `id_ongkir074` int NOT NULL,
-  `nama_ekspedisi074` varchar(30) NOT NULL,
-  `jenis_layanan074` varchar(30) NOT NULL,
-  `tarif_per_kg074` int NOT NULL,
-  `status074` varchar(15) NOT NULL
+CREATE TABLE `ongkir` (
+  `id_ongkir` int NOT NULL,
+  `nama_ekspedisi` varchar(30) NOT NULL,
+  `jenis_layanan` varchar(30) NOT NULL,
+  `tarif_per_kg` int NOT NULL,
+  `status` varchar(15) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `ongkir2422500074`
+-- Dumping data for table `ongkir`
 --
 
-INSERT INTO `ongkir2422500074` (`id_ongkir074`, `nama_ekspedisi074`, `jenis_layanan074`, `tarif_per_kg074`, `status074`) VALUES
+INSERT INTO `ongkir` (`id_ongkir`, `nama_ekspedisi`, `jenis_layanan`, `tarif_per_kg`, `status`) VALUES
 (1, 'JNE', 'REG', 20000, 'Aktif'),
 (2, 'J&T', 'EZ', 19000, 'Aktif');
 
@@ -264,10 +264,10 @@ ALTER TABLE `keranjang_produk`
   ADD KEY `produk_id` (`produk_id`);
 
 --
--- Indexes for table `ongkir2422500074`
+-- Indexes for table `ongkir`
 --
-ALTER TABLE `ongkir2422500074`
-  ADD PRIMARY KEY (`id_ongkir074`);
+ALTER TABLE `ongkir`
+  ADD PRIMARY KEY (`id_ongkir`);
 
 --
 -- Indexes for table `pelanggan`
@@ -348,10 +348,10 @@ ALTER TABLE `keranjang_produk`
   MODIFY `id_keranjang_produk` int NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `ongkir2422500074`
+-- AUTO_INCREMENT for table `ongkir`
 --
-ALTER TABLE `ongkir2422500074`
-  MODIFY `id_ongkir074` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+ALTER TABLE `ongkir`
+  MODIFY `id_ongkir` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `pelanggan`
