@@ -51,3 +51,12 @@ $route['admin/pesanan/input-kirim/(:num)']    = 'administrator/Admin_pesanan_con
 $route['admin/pesanan/data-kirim/(:num)']     = 'administrator/Admin_pesanan_controller/data_kirim/$1';
 $route['admin/pesanan/cetak-kirim/(:num)']    = 'administrator/Admin_pesanan_controller/cetak_kirim/$1';
 $route['admin/laporan']                       = 'administrator/Admin_laporan_controller/index';
+
+$route['admin/login']          = 'administrator/admin_auth_controller/login';
+$route['admin/logout']         = 'administrator/admin_auth_controller/logout';
+$route['admin']                = 'administrator/admin_controller/index';
+$route['admin/pesanan']        = 'administrator/admin_controller/pesanan';
+$route['admin/kirim/(:any)']   = 'administrator/admin_controller/kirim/$1';
+$route['admin/struk/(:any)']   = 'administrator/admin_controller/struk/$1';
+$route['admin/surat/(:any)']   = 'administrator/admin_controller/surat/$1';
+$route['admin/laporan']        = 'administrator/admin_controller/laporan';
