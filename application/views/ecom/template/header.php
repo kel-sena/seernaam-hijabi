@@ -31,6 +31,8 @@
         <button class="btn btn-light">Cari</button>
       </form>
       <?php if ($this->session->userdata('id_pelanggan')): ?>
+        <a class="nav-link text-white me-3" href="<?= site_url('keranjang') ?>">Keranjang</a>
+<a class="nav-link text-white me-3" href="<?= site_url('pesanan') ?>">Pesanan</a>
         <span class="navbar-text me-3">Hai, <?= html_escape($this->session->userdata('nama_pelanggan')) ?></span>
         <a class="btn btn-outline-light" href="<?= site_url('logout') ?>">Logout</a>
       <?php else: ?>

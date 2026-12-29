@@ -1,10 +1,10 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Ongkir2422500074_model extends CI_Model
+class Ongkir_model extends CI_Model
 {
     
-    private $_table = "Ongkir2422500074";
+    private $_table = "Ongkir";
 
     public function get_all()
     {

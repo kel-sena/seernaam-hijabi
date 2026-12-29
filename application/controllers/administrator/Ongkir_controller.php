@@ -2,19 +2,20 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Ongkir2422500074_controller extends CI_Controller {
+class Ongkir_controller extends CI_Controller {
     public function __construct() 
     {
         parent::__construct();
+		$this->load->helper('admin_login');
         is_admin_logged_in();
-        $this->load->model('Ongkir2422500074_model');
+        $this->load->model('Ongkir_model');
     }
 
     public function index() {
-        $data['list_ongkir'] = $this->Ongkir2422500074_model->get_all();
+        $data['list_ongkir'] = $this->Ongkir_model->get_all();
         $this->load->view('administrator/templates/header');
         $this->load->view('administrator/templates/sidebar');
-        $this->load->view('administrator/Ongkir2422500074/index', $data);
+        $this->load->view('administrator/Ongkir/index', $data);
         $this->load->view('administrator/templates/footer');
     }
 
@@ -31,7 +32,7 @@ class Ongkir2422500074_controller extends CI_Controller {
 		} else {
 			$this->load->view('administrator/templates/header', $data);
 			$this->load->view('administrator/templates/sidebar');
-			$this->load->view('administrator/Ongkir2422500074/tambah_ongkir');
+			$this->load->view('administrator/Ongkir/tambah_ongkir');
 			$this->load->view('administrator/templates/footer');
 		}
 	}
@@ -44,7 +45,7 @@ class Ongkir2422500074_controller extends CI_Controller {
 			'tarif_per_kg074' => ucwords($this->input->post('tarif_per_kg')),
 			'status074' => ucwords($this->input->post('status'))
 		];
-		$simpan = $this->Ongkir2422500074_model->tambah($data);
+		$simpan = $this->Ongkir_model->tambah($data);
 		if ($simpan) {
 			$this->session->set_flashdata('message', '
 				<div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
@@ -76,9 +77,9 @@ class Ongkir2422500074_controller extends CI_Controller {
     public function hapus_ongkir($id)
 	{
 		// check apakah ada ongkir
-		$ongkir = $this->Ongkir2422500074_model->get_by_id($id);
+		$ongkir = $this->Ongkir_model->get_by_id($id);
 		if ($ongkir) {
-			$hapus = $this->Ongkir2422500074_model->hapus($id);
+			$hapus = $this->Ongkir_model->hapus($id);
 			if ($hapus) {
 				$this->session->set_flashdata('message', '
 					<div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
@@ -124,7 +125,7 @@ class Ongkir2422500074_controller extends CI_Controller {
     public function ubah_ongkir($id)
     {
         // check dulu apakah id dengan ongkir ada?
-        $ongkir = $this->Ongkir2422500074_model->get_by_id($id);
+        $ongkir = $this->Ongkir_model->get_by_id($id);
         if ($ongkir) {
             $this->form_validation->set_rules('nama_ekspedisi', 'Nama Ekspedisi', 'required');
             $this->form_validation->set_rules('jenis_layanan', 'Jenis Layanan', 'required');
@@ -137,7 +138,7 @@ class Ongkir2422500074_controller extends CI_Controller {
                 $data['ongkir'] = $ongkir;
                 $this->load->view('administrator/templates/header', $data);
                 $this->load->view('administrator/templates/sidebar');
-                $this->load->view('administrator/Ongkir2422500074/ubah_ongkir', $data);
+                $this->load->view('administrator/Ongkir/ubah_ongkir', $data);
                 $this->load->view('administrator/templates/footer');
             }
         } else {
@@ -164,7 +165,7 @@ class Ongkir2422500074_controller extends CI_Controller {
             'tarif_per_kg074' => $this->input->post('tarif_per_kg'),
             'status074' => ucwords($this->input->post('status'))
         ];
-        $ubah = $this->Ongkir2422500074_model->ubah($data, $id);
+        $ubah = $this->Ongkir_model->ubah($data, $id);
         if ($ubah) {
             $this->session->set_flashdata('message', '
                 <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
