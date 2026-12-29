@@ -1,0 +1,32 @@
+:root{--rose:#C98A93;--rose-dark:#9D5965;--plum:#4A2C36;--blush:#FBF3F4;--line:#EEDDE0}
+body,.content-wrapper{font-family:'Nunito Sans',sans-serif;background:var(--blush)!important;color:var(--plum)}
+h1,h2,h3,h4,h5,.brand-link{font-family:'Marcellus',serif}
+a{color:var(--rose-dark)} a:hover{color:var(--plum)}
+.main-header{border-bottom:1px solid var(--line)!important}
+.main-sidebar{background:var(--plum)!important}
+.brand-link{display:block;font-size:1.3rem;color:#fff!important;border-bottom:1px solid #ffffff22!important}
+.nav-sidebar .nav-link{color:#F3DDE1!important;border-radius:10px}
+.nav-sidebar .nav-link:hover{background:#ffffff14!important}
+.nav-sidebar .nav-link.active{background:var(--rose)!important;color:#2E1820!important;font-weight:700}
+.card,.table{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.table{border-collapse:separate;border-spacing:0;overflow:hidden}
+.table th{background:#F4E1E4;border:0}
+.table td{border-width:1px 0 0;border-color:var(--line);vertical-align:middle}
+.btn{border-radius:10px;font-weight:700}
+.btn-primary,.btn-primary:hover,.btn-primary:focus{background:var(--rose)!important;border-color:var(--rose)!important;color:#2E1820!important}
+.btn-primary:hover{filter:brightness(1.06)}
+.form-control{border-radius:10px;border-color:var(--line)}
+.form-control:focus{border-color:var(--rose);box-shadow:0 0 0 3px #C98A9340}
+.content-wrapper .content-wrapper{margin:0!important;min-height:0!important}
+.content-wrapper .content-wrapper .content-header{display:none}
+.sambutan{background:var(--rose);color:#2E1820;border-radius:18px 18px 18px 80px;padding:28px 36px;margin-bottom:20px}
+.angka{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--rose);border-radius:14px;padding:20px;margin-bottom:16px}
+.angka:hover{border-color:var(--rose)}
+.angka b{display:block;font-family:'Marcellus',serif;font-size:2.8rem;color:var(--plum)}
+.login-page{background:var(--plum)!important}
+.login-page .card{border-top:8px solid var(--rose);border-radius:40px 14px 14px 14px;padding:10px}
+@media print{.no-print{display:none!important}body,.content-wrapper{background:#fff!important}}
+.nav-sidebar .nav-header{color:#E4AEB6!important;font-family:'Marcellus',serif;font-size:1rem;padding:18px 16px 6px;margin-top:6px;border-top:1px solid #ffffff1f}
+.nav-sidebar .induk p::after{content:'▸';position:absolute;right:16px}
+.nav-sidebar .menu-open>.induk p::after{content:'▾'}
+.nav-sidebar .nav-treeview .nav-link{padding-left:32px}
