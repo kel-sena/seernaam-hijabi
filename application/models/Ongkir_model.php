@@ -3,7 +3,6 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class Ongkir_model extends CI_Model
 {
-    
     private $_table = "ongkir";
 
     public function get_all()
@@ -13,24 +12,24 @@ class Ongkir_model extends CI_Model
     }
 
     public function tambah($data)
-	{
-		$this->db->insert($this->_table, $data);
-		#untuk check apakah berhasil atau tidak input data
-		return ($this->db->affected_rows() != 1) ? false : true;
-	}
+    {
+        $this->db->insert($this->_table, $data);
+        #untuk check apakah berhasil atau tidak input data
+        return ($this->db->affected_rows() != 1) ? false : true;
+    }
 
     public function get_by_id($id)
-	{
-		$this->db->where('id_ongkir', $id);
-		$query = $this->db->get($this->_table);
-		return $query->row_array();
-	}
+    {
+        $this->db->where('id_ongkir', $id);
+        $query = $this->db->get($this->_table);
+        return $query->row_array();
+    }
 
-	public function hapus($id)
-	{
-		$this->db->delete($this->_table, array('id_ongkir' => $id));
-		return ($this->db->affected_rows() != 1) ? false : true;
-	}
+    public function hapus($id)
+    {
+        $this->db->delete($this->_table, array('id_ongkir' => $id));
+        return ($this->db->affected_rows() != 1) ? false : true;
+    }
 
     public function ubah($data, $id)
     {

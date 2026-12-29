@@ -76,4 +76,4 @@
             </div>
             <!-- /.row -->
              </div><!-- /.container-fluid -->
-   </div>
+   </div><!-- Content Wrapper. Contains page content -->
