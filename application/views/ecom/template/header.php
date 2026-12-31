@@ -12,7 +12,7 @@
     .btn-toko:hover { background:#733f48; color:#fff; }
     .hero { background:#C98A93; color:#2b1418; }
     .harga { color:#8E4F59; font-weight:700; }
-    .foto { height:200px; object-fit:cover; background:#f1dde0; }
+   .foto { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:#f1dde0; }
   </style>
 </head>
 <body>
