@@ -26,14 +26,45 @@ class Keranjang_controller extends CI_Controller
     }
 
     public function tambah($id = '')
-    {
-        $this->_proses($id, true);
-    }
+{
+    if (!ctype_digit($id)) show_404();
+    $produk = $this->Produk_model->get_by_id($id);
+    if (!$produk) show_404();
 
-    public function ubah($id = '')
-    {
-        $this->_proses($id, false);
+    $warna = (string) $this->input->post('warna');
+    $pilihan = array_map('trim', explode(',', (string) $produk['warna']));
+    if (!in_array($warna, $pilihan, true)) {
+        $this->_pesan('danger', 'Pilih warna yang tersedia.');
+        redirect('produk/'.$id);
     }
+    $lama = $this->Keranjang_model->get_baris(array(
+        'keranjang_id' => $this->_keranjang['id_keranjang'], 'produk_id' => $id, 'warna' => $warna));
+    $this->_proses($produk, $warna, $lama ? $lama['jumlah'] : 0);
+}
+
+public function ubah($id_baris = '')
+{
+    if (!ctype_digit($id_baris)) show_404();
+    $baris = $this->Keranjang_model->get_baris(array(
+        'keranjang_id' => $this->_keranjang['id_keranjang'], 'id_keranjang_produk' => $id_baris));
+    if (!$baris) show_404();
+    $this->_proses($this->Produk_model->get_by_id($baris['produk_id']), $baris['warna'], 0);
+}
+
+private function _proses($produk, $warna, $tambahan)
+{
+    $jumlah = (string) $this->input->post('jumlah');
+    if (!ctype_digit($jumlah) || $jumlah < 1) {
+        $this->_pesan('danger', 'Jumlah tidak valid.');
+    } elseif ($jumlah + $tambahan > $produk['stok']) {
+        $this->_pesan('danger', 'Stok tidak cukup.');
+    } else {
+        $this->Keranjang_model->simpan($this->_keranjang['id_keranjang'],
+            $produk['id_produk'], $warna, $jumlah + $tambahan);
+        $this->_pesan('success', 'Keranjang diperbarui.');
+    }
+    redirect('keranjang');
+}
 
     public function hapus($id = '')
     {

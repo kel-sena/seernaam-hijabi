@@ -30,7 +30,7 @@ class Pesanan_model extends CI_Model
             }
             $this->db->insert('pesanan_produk', array(
                 'pesanan_id' => $id, 'produk_id' => $i['produk_id'],
-                'jumlah' => $i['jumlah'], 'harga' => $i['harga']));
+                'jumlah' => $i['jumlah'], 'harga' => $i['harga'], 'warna' => $i['warna']));
         }
 
         $this->db->delete('keranjang_produk', array('keranjang_id' => $keranjang_id));
@@ -71,7 +71,8 @@ class Pesanan_model extends CI_Model
 
     public function get_item($id)
     {
-        $this->db->select('pesanan_produk.*, produk.nama');
+        $this->db->select("pesanan_produk.*, IF(pesanan_produk.warna = '', produk.nama,
+    CONCAT(produk.nama, ' - ', pesanan_produk.warna)) AS nama", FALSE);
         $this->db->join('produk', 'produk.id_produk = pesanan_produk.produk_id');
         return $this->db->get_where('pesanan_produk', array('pesanan_id' => $id))->result_array();
     }

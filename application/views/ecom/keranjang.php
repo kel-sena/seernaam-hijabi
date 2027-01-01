@@ -9,13 +9,13 @@
         <td><?= html_escape($i['nama']) ?></td>
         <td>Rp <?= number_format($i['harga'], 0, ',', '.') ?></td>
         <td>
-          <?= form_open('keranjang/ubah/'.$i['produk_id'], array('class' => 'd-flex gap-1')) ?>
+          <?= form_open('keranjang/ubah/'.$i['pid_keranjang_produk'], array('class' => 'd-flex gap-1')) ?>
             <input type="number" name="jumlah" min="1" max="<?= (int) $i['stok'] ?>" value="<?= (int) $i['jumlah'] ?>" class="form-control" style="width:80px">
             <button class="btn btn-outline-secondary btn-sm">Ubah</button>
           <?= form_close() ?>
         </td>
         <td>Rp <?= number_format($sub, 0, ',', '.') ?></td>
-        <td><?= form_open('keranjang/hapus/'.$i['produk_id']) ?><button class="btn btn-danger btn-sm">Hapus</button><?= form_close() ?></td>
+        <td><?= form_open('keranjang/hapus/'.$i['id_keranjang_produks']) ?><button class="btn btn-danger btn-sm">Hapus</button><?= form_close() ?></td>
       </tr>
     <?php endforeach; ?>
   </table></div>
