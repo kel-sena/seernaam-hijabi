@@ -47,13 +47,14 @@ class Produk_controller extends CI_Controller
         $this->form_validation->set_rules('categori_id', 'Kategori', 'required|is_natural_no_zero');
         $this->form_validation->set_rules('harga', 'Harga', 'required|is_natural_no_zero');
         $this->form_validation->set_rules('stok', 'Stok', 'required|is_natural');
+        $this->form_validation->set_rules('warna', 'Warna', 'trim|max_length[255]');
 
         if ($this->form_validation->run()
             && $this->produk_kategori_model->get_by_id($this->input->post('categori_id'))) {
             $file = $this->_upload();
             if ($this->_error === '') {
                 $data = array();
-                foreach (array('nama', 'deskripsi', 'categori_id', 'harga', 'stok') as $f) {
+                foreach (array('nama', 'deskripsi', 'categori_id', 'harga', 'stok', 'warna') as $f) {
                     $data[$f] = $this->input->post($f);
                 }
                 if ($id === '') {
