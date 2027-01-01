@@ -37,9 +37,10 @@ class Pengiriman_model extends CI_Model
 
     public function get_item($id)
     {
-        $this->db->select('pesanan_produk.*, produk.nama');
-        $this->db->join('produk', 'produk.id_produk = pesanan_produk.produk_id');
-        return $this->db->get_where('pesanan_produk', array('pesanan_id' => $id))->result_array();
+    $this->db->select("pesanan_produk.*, IF(pesanan_produk.warna = '', produk.nama,
+        CONCAT(produk.nama, ' - ', pesanan_produk.warna)) AS nama", FALSE);
+    $this->db->join('produk', 'produk.id_produk = pesanan_produk.produk_id');
+    return $this->db->get_where('pesanan_produk', array('pesanan_id' => $id))->result_array();
     }
 
     public function simpan($data)
