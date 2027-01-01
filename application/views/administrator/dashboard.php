@@ -1,55 +1,14 @@
-<!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <div class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1 class="m-0">Starter Page</h1>
-          </div><!-- /.col -->
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item"><a href="#">Home</a></li>
-              <li class="breadcrumb-item active">Starter Page</li>
-            </ol>
-          </div><!-- /.col -->
-        </div><!-- /.row -->
-      </div><!-- /.container-fluid -->
-    </div>
-    <!-- /.content-header -->
-
-    <!-- Main content -->
-    <div class="content">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="card">
-              <div class="card-body">
-                <h5 class="card-title">Dashboard</h5>
-
-                <p class="card-text">
-                  Masuk sistem Administrator
-                </p>
-              </div>
-            </div>
-
-        </div>
-        <!-- /.col-md-6 -->
-
+<div class="sambutan">
+  <h2>Halo, Admin Seernaam</h2>
+  <p class="mb-0">Kelola jilbab dan aksesori untuk pelanggan di Pangkalpinang.</p>
 </div>
-        <!-- /.row -->
-      </div><!-- /.container-fluid -->
-    </div>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-
-   <!-- Control Sidebar -->
-   <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-     <div class="p-3">
-       <h5>Title</h5>
-       <p>Sidebar content</p>
-     </div>
-   </aside>
-   <!-- /.control-sidebar -->
+<div class="row">
+  <?php foreach (array('produk'=>array('Produk', $produk), 'pelanggan'=>array('Pelanggan', $pelanggan),
+    'pesanan'=>array('Pesanan', $pesanan)) as $url => $k): ?>
+    <div class="col-md-4"><a class="angka" href="<?= site_url('administrator/'.$url) ?>">
+      <b><?= (int) $k[1] ?></b><?= $k[0] ?>
+    </a></div>
+  <?php endforeach; ?>
+</div>
+<a class="btn btn-primary mr-2 mb-2" href="<?= site_url('administrator/produk/tambah') ?>">Tambah produk</a>
+<a class="btn btn-outline-secondary mb-2" href="<?= site_url('administrator/laporan') ?>">Lihat laporan</a>

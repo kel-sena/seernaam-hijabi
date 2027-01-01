@@ -1,35 +1,22 @@
-
 <?php
-defined('BASEPATH') or exit('No direct script access allowed');
+defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Produk_gambar_model extends CI_Model
 {
-    private $_table = "produk_gambar";
+    private $_table = 'produk_gambar';
 
-    public function tambah($data)
+    public function simpan($produk_id, $nama)
     {
-        return $this->db->insert($this->_table, $data);
+        return $this->db->insert($this->_table, array('produk_id' => $produk_id, 'nama_gambar' => $nama));
     }
 
-    public function get_by_produk_id($id)
+    // hapus file dan datanya
+    public function hapus($produk_id)
     {
-        $this->db->where('produk_id', $id);
-        $query = $this->db->get($this->_table);
-
-        return $query->result_array();
-    }
-
-    public function hapus_by_produk_id($id_produk)
-    {
-        $this->db->where('produk_id', $id_produk);
-
-        return $this->db->delete($this->_table);
-    }
-
-    public function hapus($id)
-    {
-        $this->db->where('id_gambar', $id);
-
-        return $this->db->delete($this->_table);
+        $where = array('produk_id' => $produk_id);
+        foreach ($this->db->get_where($this->_table, $where)->result_array() as $g) {
+            if (is_file('./uploads/'.$g['nama_gambar'])) unlink('./uploads/'.$g['nama_gambar']);
+        }
+        return $this->db->delete($this->_table, $where);
     }
 }

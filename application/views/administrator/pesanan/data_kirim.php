@@ -1,34 +1,9 @@
-<div class="content-wrapper">
-  <div class="content-header">
-    <div class="container-fluid">
-      <h1 class="m-0">Data Kirim Pesanan #<?= htmlspecialchars($pesanan['id_pesanan']) ?></h1>
-      <ol class="breadcrumb float-sm-right">
-        <li class="breadcrumb-item"><a href="<?= base_url('admin/pesanan') ?>">Pesanan</a></li>
-        <li class="breadcrumb-item active">Data Kirim</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="container-fluid">
-      <div class="card">
-        <div class="card-body">
-          <p><strong>Tanggal Pesanan:</strong> <?= htmlspecialchars($pesanan['tanggal_pesanan'] ?? '-') ?></p>
-          <p><strong>Pelanggan:</strong> <?= htmlspecialchars($pesanan['nama_pelanggan'] ?? '-') ?></p>
-          <p><strong>Alamat:</strong> <?= htmlspecialchars(($pesanan['alamat'] ?? '-') . ', ' . ($pesanan['kota'] ?? '')) ?></p>
-          <hr>
-          <?php if (!empty($pengiriman)) : ?>
-            <p><strong>Tanggal Kirim:</strong> <?= htmlspecialchars($pengiriman['tanggal_kirim'] ?? '-') ?></p>
-            <p><strong>Ekspedisi:</strong> <?= htmlspecialchars($pengiriman['ekspedisi'] ?? '-') ?></p>
-            <p><strong>No Resi:</strong> <?= htmlspecialchars($pengiriman['no_resi'] ?? '-') ?></p>
-          <?php else : ?>
-            <div class="alert alert-info">Belum ada data pengiriman.</div>
-          <?php endif; ?>
-
-          <a href="<?= base_url('admin/pesanan') ?>" class="btn btn-secondary">Kembali</a>
-          <a href="<?= base_url('admin/pesanan/input-kirim/' . ($pesanan['id_pesanan'] ?? '')) ?>" class="btn btn-primary">Input Pengiriman</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<h3>Data Pengiriman</h3>
+<table class="table table-bordered bg-white">
+  <tr><th>No</th><th>Pelanggan</th><th>Tanggal</th><th>Ekspedisi</th><th>Resi</th><th>Aksi</th></tr>
+  <?php foreach ($list as $o): ?>
+  <tr><td>#<?= $o['id_pesanan'] ?></td><td><?= html_escape($o['nama_pelanggan']) ?></td>
+    <td><?= $o['tanggal_kirim'] ?></td><td><?= html_escape($o['ekspedisi']) ?></td><td><?= html_escape($o['no_resi']) ?></td>
+    <td><a class="btn btn-sm btn-default" href="<?= site_url('administrator/surat/'.$o['id_pesanan']) ?>">Surat Jalan</a></td></tr>
+  <?php endforeach; ?>
+</table>
