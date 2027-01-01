@@ -53,13 +53,13 @@
                                  foreach ($list_ongkir as $ongkir) : ?>
                                     <tr data-widget="expandable-table" aria-expanded="false">
                                         <td><?= $no ?></td>
-                                        <td><?= $ongkir['nama_ekspedisi074'] ?></td>
-                                        <td><?= $ongkir['jenis_layanan074'] ?></td>
-                                        <td><?= $ongkir['tarif_per_kg074'] ?></td>
-                                        <td><?= $ongkir['status074'] ?></td>
+                                        <td><?= $ongkir['nama_ekspedisi'] ?></td>
+                                        <td><?= $ongkir['jenis_layanan'] ?></td>
+                                        <td><?= $ongkir['tarif_per_kg'] ?></td>
+                                        <td><?= $ongkir['status'] ?></td>
                                         <td>
-                                          <a href="<?= base_url('administrator/ongkir/ubah/') ?><?= $ongkir['id_ongkir074'] ?>"><span class="badge bg-success">Ubah</span></a>
-                                          <a href="<?= base_url('administrator/ongkir/hapus/') ?><?= $ongkir['id_ongkir074'] ?>"><span class="badge bg-danger">Hapus</span></a>
+                                          <a href="<?= base_url('administrator/ongkir/ubah/') ?><?= $ongkir['id_ongkir'] ?>"><span class="badge bg-success">Ubah</span></a>
+                                          <a href="<?= base_url('administrator/ongkir/hapus/') ?><?= $ongkir['id_ongkir'] ?>"><span class="badge bg-danger">Hapus</span></a>
                                         </td>
                                     </tr>
                                 <?php $no++; endforeach ?>
@@ -76,4 +76,4 @@
             </div>
             <!-- /.row -->
              </div><!-- /.container-fluid -->
-   </div>
+   </div><!-- Content Wrapper. Contains page content -->

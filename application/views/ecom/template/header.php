@@ -12,7 +12,7 @@
     .btn-toko:hover { background:#733f48; color:#fff; }
     .hero { background:#C98A93; color:#2b1418; }
     .harga { color:#8E4F59; font-weight:700; }
-    .foto { height:200px; object-fit:cover; background:#f1dde0; }
+   .foto { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:#f1dde0; }
   </style>
 </head>
 <body>
@@ -31,6 +31,8 @@
         <button class="btn btn-light">Cari</button>
       </form>
       <?php if ($this->session->userdata('id_pelanggan')): ?>
+        <a class="nav-link text-white me-3" href="<?= site_url('keranjang') ?>">Keranjang</a>
+<a class="nav-link text-white me-3" href="<?= site_url('pesanan') ?>">Pesanan</a>
         <span class="navbar-text me-3">Hai, <?= html_escape($this->session->userdata('nama_pelanggan')) ?></span>
         <a class="btn btn-outline-light" href="<?= site_url('logout') ?>">Logout</a>
       <?php else: ?>

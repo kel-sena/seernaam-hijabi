@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Login Admin</title>
-<link rel="stylesheet" href="<?= base_url('assets/dist/css/adminlte.min.css') ?>"></head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Admin</title>
+<link rel="stylesheet" href="<?= base_url('assets/dist/css/adminlte.min.css') ?>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>"></head>
 <body class="hold-transition login-page">
 <div class="login-box"><div class="card"><div class="card-body">
   <h4>Admin Seernaam</h4>

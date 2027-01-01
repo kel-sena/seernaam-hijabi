@@ -1,5 +1,5 @@
 RewriteEngine On
-RewriteBase http://localhost/seernaam-hijabi/produk/1
+RewriteBase /seernaam-hijabi/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]

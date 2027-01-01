@@ -44,7 +44,11 @@ class Admin_pesanan_controller extends CI_Controller
             $this->session->set_flashdata('pesan', '<div class="alert alert-success">Pengiriman disimpan.</div>');
             redirect('administrator/pesanan');
         }
-        $this->_tampil('pesanan/input_pengiriman', array('o' => $o));
+
+        $this->load->model('Ongkir_model');
+        $this->_tampil('pesanan/input_pengiriman', array(
+            'o'      => $o,
+            'ongkir' => $this->Ongkir_model->get_all()));
     }
 
     public function cetak_struk($id = '')
