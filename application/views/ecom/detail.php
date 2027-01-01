@@ -14,6 +14,14 @@
     <p>Stok: <?= (int) $p['stok'] ?></p>
   
      <?= form_open('keranjang/tambah/'.$p['id_produk'], array('class' => 'd-flex gap-2')) ?>
+     <?php if (!empty($p['warna'])): ?>
+  <select name="warna" class="form-select" style="width:160px" required>
+    <option value="">Pilih warna</option>
+    <?php foreach (explode(',', $p['warna']) as $w): ?>
+      <option value="<?= html_escape(trim($w)) ?>"><?= html_escape(trim($w)) ?></option>
+    <?php endforeach; ?>
+  </select>
+<?php endif; ?>
   <input type="number" name="jumlah" value="1" min="1" max="<?= (int) $p['stok'] ?>" class="form-control" style="width:90px">
   <button class="btn btn-toko" <?= $p['stok'] < 1 ? 'disabled' : '' ?>>Tambah ke Keranjang</button>
 <?= form_close() ?>
