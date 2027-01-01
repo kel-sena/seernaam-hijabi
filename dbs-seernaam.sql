@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 31, 2026 at 10:03 AM
+-- Generation Time: Jan 01, 2027 at 08:20 AM
 -- Server version: 8.0.30
 -- PHP Version: 7.4.33
 
@@ -32,14 +32,14 @@ CREATE TABLE `administrator` (
   `full_name` varchar(100) NOT NULL,
   `username` varchar(30) NOT NULL,
   `password` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `administrator`
 --
 
 INSERT INTO `administrator` (`id_admin`, `full_name`, `username`, `password`) VALUES
-(1, 'Admin Seernaam', 'admin', '$2y$10$0E7TAEL6wtaLQSOoyRx7buwqa6OqdJ4PyxgIev.pupNxoevMgACkK');
+(1, 'Admin Seernaam', 'admin', '$2y$10$6mRhsGRXllZj6HhWAM72XuR2Zvw4lZRT3vF7x6yWdGf/kqY5onorG');
 
 -- --------------------------------------------------------
 
@@ -51,7 +51,7 @@ CREATE TABLE `kategori` (
   `id_kategori` int NOT NULL,
   `nama` varchar(100) NOT NULL,
   `deskripsi` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `kategori`
@@ -72,7 +72,7 @@ CREATE TABLE `keranjang` (
   `id_keranjang` int NOT NULL,
   `pelanggan_id` int NOT NULL,
   `total` int NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `keranjang`
@@ -91,30 +91,32 @@ CREATE TABLE `keranjang_produk` (
   `id_keranjang_produk` int NOT NULL,
   `keranjang_id` int NOT NULL,
   `produk_id` int NOT NULL,
-  `jumlah` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `jumlah` int NOT NULL,
+  `warna` varchar(50) NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ongkir2422500074`
+-- Table structure for table `ongkir`
 --
 
-CREATE TABLE `ongkir2422500074` (
-  `id_ongkir074` int NOT NULL,
-  `nama_ekspedisi074` varchar(30) NOT NULL,
-  `jenis_layanan074` varchar(30) NOT NULL,
-  `tarif_per_kg074` int NOT NULL,
-  `status074` varchar(15) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `ongkir` (
+  `id_ongkir` int NOT NULL,
+  `nama_ekspedisi` varchar(30) NOT NULL,
+  `jenis_layanan` varchar(30) NOT NULL,
+  `tarif_per_kg` int NOT NULL,
+  `status` varchar(15) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `ongkir2422500074`
+-- Dumping data for table `ongkir`
 --
 
-INSERT INTO `ongkir2422500074` (`id_ongkir074`, `nama_ekspedisi074`, `jenis_layanan074`, `tarif_per_kg074`, `status074`) VALUES
+INSERT INTO `ongkir` (`id_ongkir`, `nama_ekspedisi`, `jenis_layanan`, `tarif_per_kg`, `status`) VALUES
 (1, 'JNE', 'REG', 20000, 'Aktif'),
-(2, 'J&T', 'EZ', 19000, 'Aktif');
+(2, 'J&T', 'EZ', 19000, 'Aktif'),
+(3, 'SPX', 'Reguler', 21000, 'Aktif');
 
 -- --------------------------------------------------------
 
@@ -132,7 +134,7 @@ CREATE TABLE `pelanggan` (
   `kota` varchar(100) NOT NULL,
   `kode_pos` varchar(10) NOT NULL,
   `provinsi` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `pelanggan`
@@ -140,7 +142,7 @@ CREATE TABLE `pelanggan` (
 
 INSERT INTO `pelanggan` (`id_pelanggan`, `email`, `password`, `nama_pelanggan`, `telp_pelanggan`, `alamat`, `kota`, `kode_pos`, `provinsi`) VALUES
 (1, 'demo@seernaam.test', '$2y$10$UDDyL02BwhFL0FyJS84njO.1BMNzX4y69WRcpHVBJtZlX6Miw/PzS', 'Pelanggan Demo', '081200000000', 'Jl. Contoh No. 1', 'Pangkalpinang', '33100', 'Kepulauan Bangka Belitung'),
-(2, 'ersamelani@gmail.com', '$2y$10$q3Phh4vCx0lu.35C3T28Ru3k9xXW0sEwCt.vedxoIuOk/PFcuVaGy', 'admin', '02183192515', 'Bandung', 'Toboali', '77834', NULL);
+(2, 'sesel@gmail.com', '$2y$10$pLusA2JB9jMa0j3bZu/x..ZkFAwDzqjQue36azYJPkTHErctNz8ZC', 'sesel', '089724242', 'jl.bandung', 'bandung', '22112', NULL);
 
 -- --------------------------------------------------------
 
@@ -154,7 +156,14 @@ CREATE TABLE `pembayaran` (
   `total_bayar` int NOT NULL,
   `bukti_bayar` varchar(100) NOT NULL,
   `status` enum('Bayar','Menunggu Pembayaran') NOT NULL DEFAULT 'Menunggu Pembayaran'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `pembayaran`
+--
+
+INSERT INTO `pembayaran` (`id_pembayaran`, `pesanan_id`, `total_bayar`, `bukti_bayar`, `status`) VALUES
+(1, 1, 70000, '7b29ddc701cf9ba4bf4d9fd2c37761d4.png', 'Bayar');
 
 -- --------------------------------------------------------
 
@@ -168,7 +177,14 @@ CREATE TABLE `pengiriman` (
   `tanggal_kirim` date NOT NULL,
   `ekspedisi` varchar(50) NOT NULL,
   `no_resi` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `pengiriman`
+--
+
+INSERT INTO `pengiriman` (`id_pengiriman`, `pesanan_id`, `tanggal_kirim`, `ekspedisi`, `no_resi`) VALUES
+(1, 1, '2026-12-29', 'SPX Reguler', '123ks93lksdf');
 
 -- --------------------------------------------------------
 
@@ -181,15 +197,14 @@ CREATE TABLE `pesanan` (
   `pelanggan_id` int NOT NULL,
   `total_pesanan` int NOT NULL,
   `tanggal_pesanan` datetime NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `pesanan`
 --
 
 INSERT INTO `pesanan` (`id_pesanan`, `pelanggan_id`, `total_pesanan`, `tanggal_pesanan`) VALUES
-(1, 2, 35000, '2026-12-29 07:45:19'),
-(2, 2, 30000, '2026-12-29 08:50:12');
+(1, 2, 70000, '2026-12-29 11:16:30');
 
 -- --------------------------------------------------------
 
@@ -202,16 +217,16 @@ CREATE TABLE `pesanan_produk` (
   `pesanan_id` int NOT NULL,
   `produk_id` int NOT NULL,
   `jumlah` int NOT NULL,
-  `harga` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `harga` int NOT NULL,
+  `warna` varchar(50) NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `pesanan_produk`
 --
 
-INSERT INTO `pesanan_produk` (`id_pesanan_produk`, `pesanan_id`, `produk_id`, `jumlah`, `harga`) VALUES
-(1, 1, 1, 1, 35000),
-(2, 2, 2, 1, 30000);
+INSERT INTO `pesanan_produk` (`id_pesanan_produk`, `pesanan_id`, `produk_id`, `jumlah`, `harga`, `warna`) VALUES
+(1, 1, 1, 2, 35000, '');
 
 -- --------------------------------------------------------
 
@@ -225,23 +240,24 @@ CREATE TABLE `produk` (
   `deskripsi` text,
   `categori_id` int NOT NULL,
   `harga` int NOT NULL,
-  `stok` int NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `stok` int NOT NULL DEFAULT '0',
+  `warna` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `produk`
 --
 
-INSERT INTO `produk` (`id_produk`, `nama`, `deskripsi`, `categori_id`, `harga`, `stok`) VALUES
-(1, 'Pashmina Ceruty Babydoll', 'Ringan, jatuh, dan mudah dibentuk.', 1, 35000, 29),
-(2, 'Pashmina Kaos Rayon', 'Adem, lentur, cocok untuk aktivitas harian.', 1, 30000, 24),
-(3, 'Pashmina Silk', 'Berkilau lembut untuk acara formal.', 1, 45000, 20),
-(4, 'Segi Empat Voal Polos', 'Voal tegak di dahi dan tidak panas.', 2, 32000, 40),
-(5, 'Segi Empat Voal Motif', 'Motif bunga dengan warna lembut.', 2, 42000, 25),
-(6, 'Bergo Instan Jersey', 'Praktis dipakai tanpa jarum.', 2, 38000, 30),
-(7, 'Ciput Rajut', 'Menjaga rambut tetap rapi.', 3, 12000, 50),
-(8, 'Bros Mutiara', 'Bros elegan untuk mempercantik hijab.', 3, 15000, 35),
-(9, 'Peniti Magnet', 'Menyematkan hijab tanpa melubangi kain.', 3, 10000, 60);
+INSERT INTO `produk` (`id_produk`, `nama`, `deskripsi`, `categori_id`, `harga`, `stok`, `warna`) VALUES
+(1, 'Pashmina Ceruty Babydoll', 'Ringan, jatuh, dan mudah dibentuk.', 1, 35000, 28, 'Hitam,Cream,Dusty Pink,Mocca'),
+(2, 'Pashmina Kaos Rayon', 'Adem, lentur, cocok untuk aktivitas harian.', 1, 30000, 25, 'Hitam,Cream,Dusty Pink,Mocca'),
+(3, 'Pashmina Silk', 'Berkilau lembut untuk acara formal.', 1, 45000, 20, 'Hitam,Cream,Dusty Pink,Mocca'),
+(4, 'Segi Empat Voal Polos', 'Voal tegak di dahi dan tidak panas.', 2, 32000, 40, 'Hitam,Cream,Dusty Pink,Mocca'),
+(5, 'Segi Empat Voal Motif', 'Motif bunga dengan warna lembut.', 2, 42000, 25, 'Hitam,Cream,Dusty Pink,Mocca'),
+(6, 'Bergo Instan Jersey', 'Praktis dipakai tanpa jarum.', 2, 38000, 30, 'Hitam,Cream,Dusty Pink,Mocca'),
+(7, 'Ciput Rajut', 'Menjaga rambut tetap rapi.', 3, 12000, 50, NULL),
+(8, 'Bros Mutiara', 'Bros elegan untuk mempercantik hijab.', 3, 15000, 35, NULL),
+(9, 'Peniti Magnet', 'Menyematkan hijab tanpa melubangi kain.', 3, 10000, 60, NULL);
 
 -- --------------------------------------------------------
 
@@ -253,22 +269,14 @@ CREATE TABLE `produk_gambar` (
   `id_gambar` int NOT NULL,
   `nama_gambar` varchar(100) NOT NULL,
   `produk_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `produk_gambar`
 --
 
 INSERT INTO `produk_gambar` (`id_gambar`, `nama_gambar`, `produk_id`) VALUES
-(1, '8d4b53d78e34a5fc3ac01aefe49326f0.jpg', 1),
-(3, 'd044a5182fb80593582520192b8afb0a.jpg', 3),
-(5, 'd42b0722fdf00e2deba33b519a9e690a.jpg', 5),
-(6, '380462cb3b9995b2d5c3b4e189361b1b.jpg', 6),
-(8, '69cf69ee0b143e995cbd486cacbe75f6.jpg', 8),
-(10, '651f7ef86280a49096931d21a25345bd.jpg', 2),
-(11, 'cc37b79b8b4048bb7ce422616fe6ff18.jpg', 4),
-(13, '29b0485a787c0679cb849257b1b11d9d.jpg', 7),
-(14, '6b8caa3d66061ebc0e087517adacf58f.jpg', 9);
+(1, '86ec82387fd79d2eb4713260fc677e7e.jpg', 1);
 
 --
 -- Indexes for dumped tables
@@ -299,14 +307,14 @@ ALTER TABLE `keranjang`
 --
 ALTER TABLE `keranjang_produk`
   ADD PRIMARY KEY (`id_keranjang_produk`),
-  ADD UNIQUE KEY `keranjang_id` (`keranjang_id`,`produk_id`),
-  ADD KEY `produk_id` (`produk_id`);
+  ADD KEY `produk_id` (`produk_id`),
+  ADD KEY `idx_keranjang` (`keranjang_id`);
 
 --
--- Indexes for table `ongkir2422500074`
+-- Indexes for table `ongkir`
 --
-ALTER TABLE `ongkir2422500074`
-  ADD PRIMARY KEY (`id_ongkir074`);
+ALTER TABLE `ongkir`
+  ADD PRIMARY KEY (`id_ongkir`);
 
 --
 -- Indexes for table `pelanggan`
@@ -384,13 +392,13 @@ ALTER TABLE `keranjang`
 -- AUTO_INCREMENT for table `keranjang_produk`
 --
 ALTER TABLE `keranjang_produk`
-  MODIFY `id_keranjang_produk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_keranjang_produk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `ongkir2422500074`
+-- AUTO_INCREMENT for table `ongkir`
 --
-ALTER TABLE `ongkir2422500074`
-  MODIFY `id_ongkir074` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+ALTER TABLE `ongkir`
+  MODIFY `id_ongkir` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `pelanggan`
@@ -402,25 +410,25 @@ ALTER TABLE `pelanggan`
 -- AUTO_INCREMENT for table `pembayaran`
 --
 ALTER TABLE `pembayaran`
-  MODIFY `id_pembayaran` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pembayaran` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `pengiriman`
 --
 ALTER TABLE `pengiriman`
-  MODIFY `id_pengiriman` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pengiriman` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `pesanan`
 --
 ALTER TABLE `pesanan`
-  MODIFY `id_pesanan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_pesanan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `pesanan_produk`
 --
 ALTER TABLE `pesanan_produk`
-  MODIFY `id_pesanan_produk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_pesanan_produk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `produk`
@@ -432,7 +440,7 @@ ALTER TABLE `produk`
 -- AUTO_INCREMENT for table `produk_gambar`
 --
 ALTER TABLE `produk_gambar`
-  MODIFY `id_gambar` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id_gambar` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
